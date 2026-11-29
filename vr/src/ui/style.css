@@ -257,3 +257,9 @@ body.is-night #panel-body .stats b { color: #f1c98d; }
 .mm-pied button:hover, .mm-puce:hover { border-color: var(--brand); }
 #btn-music-places { font-size: 18px; line-height: 1; }
 .mm-puce em { font-style: normal; font-size: 11px; color: #9a6a2a; }
+.mm-crayon { border: 0; background: transparent; color: var(--ink-soft); font-size: 15px; cursor: pointer; padding: 2px 4px; border-radius: 6px; }
+.mm-crayon:hover { background: rgba(18,55,49,.08); color: var(--brand); }
+.mm-nom { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--brand); border: 1px solid var(--brand); border-radius: 8px; padding: 4px 8px; }
+.mm-code input { width: 100%; box-sizing: border-box; font: inherit; font-size: 20px; letter-spacing: .3em; text-align: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+.mm-code input:focus { outline: none; border-color: var(--brand); }
+.mm-erreur { color: #b3402a !important; font-size: 14px !important; margin: -4px 0 10px !important; }
