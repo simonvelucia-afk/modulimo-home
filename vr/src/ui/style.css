@@ -236,3 +236,22 @@ body.is-night #panel-body .stats b { color: #f1c98d; }
 
 .pilotage .pil-marche { min-width: 52px; font-weight: 800; }
 .pilotage .pil-marche[aria-pressed="true"] { background: #ffb84d; color: #1d1d1b; }
+
+/* --- Menu « Musique : emplacements » (appui long sur ♪) --- */
+.musique-menu { width: min(420px, calc(100vw - 28px)); }
+.mm-aide { margin: 0 6px 10px; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+.mm-riff { margin: 0 0 10px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.55); }
+.mm-haut { display: flex; align-items: center; gap: 8px; }
+.mm-haut b { font-size: 15px; color: var(--brand); }
+.mm-haut small { color: var(--ink-soft); font-size: 12px; }
+.mm-ecoute { margin-left: auto; border: 0; border-radius: 999px; padding: 6px 12px; background: var(--brand); color: #fff; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.mm-riff h3 { margin: 10px 0 4px; }
+.mm-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.mm-puce { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; cursor: pointer; background: #fff; }
+.mm-puce input { margin: 0; accent-color: var(--brand); }
+.mm-puce:has(input:checked) { border-color: var(--brand); background: #e8f0ed; color: var(--brand); font-weight: 600; }
+.mm-puce.autre span { color: var(--ink-soft); }
+.mm-aucun { margin: 8px 0 0; font-size: 12px; color: #9a6a2a; }
+.mm-pied { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 2px; }
+.mm-pied button { flex: 1 1 auto; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: #fff; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
+.mm-pied button:hover, .mm-puce:hover { border-color: var(--brand); }
