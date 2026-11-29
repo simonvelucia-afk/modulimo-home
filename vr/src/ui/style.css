@@ -255,3 +255,4 @@ body.is-night #panel-body .stats b { color: #f1c98d; }
 .mm-pied { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 2px; }
 .mm-pied button { flex: 1 1 auto; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: #fff; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
 .mm-pied button:hover, .mm-puce:hover { border-color: var(--brand); }
+#btn-music-places { font-size: 18px; line-height: 1; }
