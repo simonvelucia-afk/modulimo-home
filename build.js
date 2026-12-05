@@ -551,14 +551,16 @@ function publierVelo3d(dossier, cle, sel) {
 }
 
 // Visite 3D / VR de Pointe Est (dépôt PRIVÉ modulimo-vr) → /vr/
-// Tout le code JavaScript de la visite est chiffré en un seul paquet
-// (vr/app.chiffre.json) avec la même clé que les pages protégées ;
-// js/vr-cle.js le déchiffre dans le navigateur une fois le cadenas ouvert
-// (ou demande le code), puis lance la visite. Les imports relatifs entre
-// modules deviennent des noms « @pe/… » que vr-cle.js relie, par une
-// importmap, aux modules déchiffrés. Rien d'autre n'est publié du dépôt
-// privé que la coquille HTML, la feuille de style et le logo — jamais
-// assets/reference, README ni CLAUDE.md.
+// La visite est en ACCÈS LIBRE : son code JavaScript est publié en clair, en
+// un seul paquet (vr/app.json). Seule la maquette du vélomobile (tirée du kit
+// CAO privé) reste chiffrée, avec la même clé que les pages protégées :
+// vr/maquette.chiffre.json. js/vr-cle.js charge le paquet, déchiffre la
+// maquette si le cadenas est ouvert (sinon la visite dessine une forme
+// simple), puis lance la visite. Les imports relatifs entre modules
+// deviennent des noms « @pe/… » que vr-cle.js relie, par une importmap, aux
+// modules. Rien d'autre n'est publié du dépôt privé que la coquille HTML, la
+// feuille de style et le logo — jamais assets/reference, README ni CLAUDE.md.
+const VR_MAQUETTE = 'src/world/velomobileMaquette.data.js';
 function publierVr(dossier, cle, sel, verrou) {
   const sortie = 'vr';
   fs.rmSync(sortie, { recursive: true, force: true });
@@ -578,18 +580,22 @@ function publierVr(dossier, cle, sel, verrou) {
   if (!modules['src/main.js']) throw new Error('visite VR : src/main.js introuvable dans ' + dossier);
   fs.mkdirSync(path.join(sortie, 'src', 'ui'), { recursive: true });
   fs.mkdirSync(path.join(sortie, 'assets', 'brand'), { recursive: true });
-  fs.writeFileSync(path.join(sortie, 'app.chiffre.json'), JSON.stringify(chiffrer(JSON.stringify(modules), cle, sel)));
+  const maquette = modules[VR_MAQUETTE];
+  if (!maquette) throw new Error('visite VR : ' + VR_MAQUETTE + ' introuvable dans ' + dossier);
+  delete modules[VR_MAQUETTE];
+  fs.writeFileSync(path.join(sortie, 'app.json'), JSON.stringify(modules));
+  fs.writeFileSync(path.join(sortie, 'maquette.chiffre.json'), JSON.stringify(chiffrer(maquette, cle, sel)));
   // Coquille : index.html sans importmap ni module (vr-cle.js les recrée)
   let page = fs.readFileSync(path.join(dossier, 'index.html'), 'utf-8');
   const im = /<script type="importmap">([\s\S]*?)<\/script>/.exec(page);
   if (!im) throw new Error('visite VR : importmap introuvable');
   const imports = JSON.parse(im[1]).imports;
   page = page.replace(im[0], '').replace(/\s*<script type="module" src="src\/main\.js"><\/script>/, '');
-  page = page.replace('</head>', `  <script>window.MODULIMO_VERROU=${JSON.stringify(verrou)};window.PE_IMPORTS=${JSON.stringify(imports)};</script>\n  <script src="/js/vr-cle.js" defer></script>\n</head>`);
+  page = page.replace('</head>', `  <script>window.MODULIMO_VERROU=${JSON.stringify(verrou)};window.PE_IMPORTS=${JSON.stringify(imports)};window.PE_MAQUETTE=${JSON.stringify(VR_MAQUETTE)};</script>\n  <script src="/js/vr-cle.js" defer></script>\n</head>`);
   fs.writeFileSync(path.join(sortie, 'index.html'), page);
   fs.copyFileSync(path.join(dossier, 'src', 'ui', 'style.css'), path.join(sortie, 'src', 'ui', 'style.css'));
   for (const f of ['logo_main.webp', 'favicon.png']) fs.copyFileSync(path.join(dossier, 'assets', 'brand', f), path.join(sortie, 'assets', 'brand', f));
-  return [path.join(sortie, 'index.html'), path.join(sortie, 'app.chiffre.json'), path.join(sortie, 'src/ui/style.css'), path.join(sortie, 'assets/brand/*')];
+  return [path.join(sortie, 'index.html'), path.join(sortie, 'app.json'), path.join(sortie, 'maquette.chiffre.json'), path.join(sortie, 'src/ui/style.css'), path.join(sortie, 'assets/brand/*')];
 }
 
 function chiffrer(html, cle, sel) {

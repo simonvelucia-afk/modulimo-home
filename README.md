@@ -70,6 +70,13 @@ l'accueil si l'on est sur Produits). L'état est gardé dans le navigateur
 jusqu'à ce qu'on referme le cadenas. `verrou.json` (committé, rien de
 secret) fixe le sel et contient un témoin chiffré qui sert à vérifier le NIP.
 
+**Visite VR** (`/vr/`, dépôt privé `modulimo-vr`) : en accès libre, avec un
+bouton « Démo VR » visible par tous dans le menu. Seule la maquette du
+vélomobile (tirée du kit CAO) est publiée chiffrée (`vr/maquette.chiffre.json`) :
+cadenas ouvert, la visite l'affiche ; sinon, elle dessine une forme simple.
+Publication : workflow « Publier la visite VR » (voir
+`.github/workflows/publier-vr.yml` et `build.js` → `publierVr`).
+
 Sans `MODULIMO_PIN`, le build régénère les autres pages et laisse les versions
 chiffrées existantes intactes (jamais de publication en clair). Pour changer
 le NIP, relancez simplement le build avec le nouveau. Elles sont exclues du

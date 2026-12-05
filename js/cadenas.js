@@ -8,9 +8,10 @@
 // Refermer le cadenas retire l'accès : l'onglet disparaît et, si l'on est
 // sur la page Produits, on revient à l'accueil.
 //
-// Cadenas ouvert, un bouton « Démo VR » apparaît aussi dans le menu, à côté
-// de CoHabitat. Il mène à la visite 3D/VR de Pointe Est (/vr/), chiffrée
-// avec la même clé : elle s'ouvre directement (voir js/vr-cle.js).
+// Le menu porte aussi un bouton « Démo VR », à côté de CoHabitat, visible
+// pour tous : la visite 3D/VR de Pointe Est (/vr/) est en accès libre. Seule
+// la maquette du vélomobile y reste chiffrée avec la même clé : cadenas
+// ouvert, la visite l'affiche ; sinon, une forme simple (voir js/vr-cle.js).
 //
 // L'état vit dans localStorage ('modulimo-produits' = { sel, cle }) : il
 // dure jusqu'à ce que le visiteur referme le cadenas. Le NIP est vérifié
@@ -37,7 +38,7 @@
   };
   var t = function (k) { return T[k][lang] || T[k].fr; };
 
-  // Bouton « Démo VR » (visible seulement cadenas ouvert)
+  // Bouton « Démo VR » (visible pour tous, cadenas ouvert ou fermé)
   var VR_URL = '/vr/';
   var VR_TXT = { fr: 'Démo VR', en: 'VR demo', es: 'Demo RV', zh: 'VR 演示' };
   var VR_TITRE = { fr: 'Visite 3D / VR de Pointe Est', en: 'Pointe Est 3D / VR tour', es: 'Visita 3D / RV de Pointe Est', zh: 'Pointe Est 3D / VR 参观' };
@@ -76,8 +77,7 @@
     '.cadenas-pop button{margin-top:.6rem;width:100%;font:inherit;font-weight:600;padding:.6rem;border:none;border-radius:4px;background:#2d7a4f;color:#fff;cursor:pointer}' +
     '.cadenas-pop button:disabled{opacity:.6;cursor:wait}' +
     '.cadenas-msg{min-height:1.2em;margin-top:.45rem;font-size:.8rem;color:#b3261e}' +
-    '@media (max-width:640px){.cadenas-pop{right:16px}}' +
-    'html:not(.produits-ouverts) .demo-vr{display:none!important}';
+    '@media (max-width:640px){.cadenas-pop{right:16px}}';
   document.head.appendChild(style);
 
   var btn = document.createElement('button');
@@ -115,7 +115,6 @@
     demo.href = VR_URL;
     demo.textContent = VR_TXT[lang] || VR_TXT.fr;
     demo.title = VR_TITRE[lang] || VR_TITRE.fr;
-    demo.hidden = true;
     var cohab = nav.querySelector('a[href*="cohabitat"]');
     nav.insertBefore(demo, cohab || nav.querySelector('.lang-switch, details') || null);
   }
@@ -123,7 +122,6 @@
   function rafraichir() {
     var ouvert = estOuvert();
     racine.classList.toggle('produits-ouverts', ouvert);
-    if (demo) demo.hidden = !ouvert;
     btn.classList.toggle('est-ouvert', ouvert);
     btn.innerHTML = ouvert ? ICONE.ouvert : ICONE.ferme;
     btn.setAttribute('aria-label', ouvert ? t('fermer') : t('ouvrir'));
