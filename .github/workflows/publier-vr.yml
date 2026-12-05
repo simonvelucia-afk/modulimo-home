@@ -1,6 +1,8 @@
 # =============================================================================
-# Publie la visite 3D / VR de Pointe Est sur modulimo.com/vr/, CHIFFRÉE avec
-# le code du cadenas (même clé que la page Produits). Voir build.js → publierVr.
+# Publie la visite 3D / VR de Pointe Est sur modulimo.com/vr/, en ACCÈS LIBRE.
+# Seule la maquette du vélomobile reste CHIFFRÉE avec le code du cadenas (même
+# clé que la page Produits) ; cadenas fermé, la visite dessine une forme simple.
+# Voir build.js → publierVr.
 #
 # Secrets requis (Settings → Secrets and variables → Actions) :
 #   MODULIMO_PIN  le code d'accès actuel du cadenas
@@ -48,7 +50,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Générer vr/ (chiffré)
+      - name: Générer vr/ (maquette du vélomobile chiffrée)
         env:
           MODULIMO_PIN: ${{ secrets.MODULIMO_PIN }}
           MODULIMO_VR: _modulimo-vr
@@ -59,6 +61,9 @@ jobs:
             echo "::error::MODULIMO_PIN ne correspond pas au cadenas actuel (verrou.json aurait changé). Rien n'est publié."
             exit 1
           fi
+          # la maquette du vélomobile ne doit jamais partir en clair
+          node -e "const a=require('./vr/app.json');if(a['src/world/velomobileMaquette.data.js'])process.exit(1)" || { echo "::error::maquette du vélomobile en clair dans vr/app.json"; exit 1; }
+          test -s vr/maquette.chiffre.json || { echo "::error::vr/maquette.chiffre.json manquant"; exit 1; }
           echo "VR_SHA=$(git -C _modulimo-vr rev-parse --short HEAD)" >> "$GITHUB_ENV"
           rm -rf _modulimo-vr
 
@@ -68,7 +73,7 @@ jobs:
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add vr
           if git diff --cached --quiet; then echo "Visite déjà à jour."; exit 0; fi
-          git commit -m "Visite VR : publication chiffrée (modulimo-vr@${VR_SHA})"
+          git commit -m "Visite VR : publication en accès libre, maquette chiffrée (modulimo-vr@${VR_SHA})"
           # build.js régénère aussi les autres pages et sitemap.xml (date du jour) :
           # on ne publie que vr/, on jette donc le reste avant de se synchroniser.
           git reset -q --hard HEAD
