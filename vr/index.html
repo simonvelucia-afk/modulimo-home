@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="src/ui/style.css">
   <!-- Three.js épinglé (CDN), sans étape de build -->
   
-  <script>window.MODULIMO_VERROU={"sel":"MzrqMQs80z/fWjxlxJ8LVg==","iv":"WyGKHJqEirKfI4L5","data":"kS/GET3gyI9P5IA7Nr0FPPcGvUBCsxFh","iter":600000};window.PE_IMPORTS={"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"};</script>
+  <script>window.MODULIMO_VERROU={"sel":"MzrqMQs80z/fWjxlxJ8LVg==","iv":"WyGKHJqEirKfI4L5","data":"kS/GET3gyI9P5IA7Nr0FPPcGvUBCsxFh","iter":600000};window.PE_IMPORTS={"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"};window.PE_MAQUETTE="src/world/velomobileMaquette.data.js";</script>
   <script src="/js/vr-cle.js" defer></script>
 </head>
 <body>
@@ -56,6 +56,11 @@
       <span class="ico" aria-hidden="true">☾</span><span class="lbl" data-i18n="night">Nuit</span>
     </button>
     <button id="btn-music" class="pill icon-only" aria-pressed="true" title="Musique">♪</button>
+    <label id="volume" class="pill volume" title="Volume">
+      <span class="ico" aria-hidden="true">🔉</span>
+      <input id="volume-curseur" type="range" min="0" max="100" step="5" value="20" aria-label="Volume">
+      <span id="volume-valeur" class="volume-valeur" aria-hidden="true">20 %</span>
+    </label>
     <button id="btn-music-places" class="pill icon-only" aria-expanded="false" title="Musique : emplacements" aria-label="Musique : emplacements">⚙</button>
     <button id="btn-hd" class="pill icon-only" title="Définition">HD</button>
     <button id="btn-sound" class="pill icon-only" aria-pressed="true" hidden title="Son">🔊</button>
