@@ -543,7 +543,7 @@ function publierVelo3d(dossier, cle, sel) {
   fs.mkdirSync(path.join(sortie, 'data'), { recursive: true });
   let page = fs.readFileSync(path.join(dossier, 'index.html'), 'utf-8');
   if (!page.includes('<head>')) throw new Error('visionneuse 3D : <head> introuvable');
-  page = page.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">\n<script src="/js/velo3d-cle.js"></script>');
+  page = page.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">\n<script src="/js/velo3d-cle.js"></script>\n<script src="/js/analytics.js" defer></script>');
   fs.writeFileSync(path.join(sortie, 'index.html'), page);
   const modele = fs.readFileSync(path.join(dossier, 'data', 'modele.json'), 'utf-8');
   fs.writeFileSync(path.join(sortie, 'data', 'modele.chiffre.json'), JSON.stringify(chiffrer(modele, cle, sel)));
@@ -591,7 +591,7 @@ function publierVr(dossier, cle, sel, verrou) {
   if (!im) throw new Error('visite VR : importmap introuvable');
   const imports = JSON.parse(im[1]).imports;
   page = page.replace(im[0], '').replace(/\s*<script type="module" src="src\/main\.js"><\/script>/, '');
-  page = page.replace('</head>', `  <script>window.MODULIMO_VERROU=${JSON.stringify(verrou)};window.PE_IMPORTS=${JSON.stringify(imports)};window.PE_MAQUETTE=${JSON.stringify(VR_MAQUETTE)};</script>\n  <script src="/js/vr-cle.js" defer></script>\n</head>`);
+  page = page.replace('</head>', `  <script>window.MODULIMO_VERROU=${JSON.stringify(verrou)};window.PE_IMPORTS=${JSON.stringify(imports)};window.PE_MAQUETTE=${JSON.stringify(VR_MAQUETTE)};</script>\n  <script src="/js/vr-cle.js" defer></script>\n  <script src="/js/analytics.js" defer></script>\n</head>`);
   fs.writeFileSync(path.join(sortie, 'index.html'), page);
   fs.copyFileSync(path.join(dossier, 'src', 'ui', 'style.css'), path.join(sortie, 'src', 'ui', 'style.css'));
   for (const f of ['logo_main.webp', 'favicon.png']) fs.copyFileSync(path.join(dossier, 'assets', 'brand', f), path.join(sortie, 'assets', 'brand', f));
