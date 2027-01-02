@@ -74,6 +74,17 @@
     .hero-phone { position:absolute; width:27%; right:-3%; bottom:-14%; border-radius:18px; border:5px solid #111; box-shadow:0 18px 40px rgba(0,0,0,.3); }
 
     /* ── BANDE DE PREUVES ── */
+    /* ── VIDÉO ── */
+    .video-promo { background:var(--bg); padding:56px 16px; }
+    .video-cadre { position:relative; display:block; max-width:960px; margin:0 auto; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#121c17; box-shadow:0 10px 34px rgba(18,32,24,.18); }
+    .video-cadre img, .video-cadre iframe { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; }
+    .video-lire { position:absolute; left:50%; bottom:7%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:12px; white-space:nowrap; background:var(--green); color:#fff; padding:15px 26px; border-radius:40px; font-size:.95rem; font-weight:600; box-shadow:0 4px 18px rgba(0,0,0,.35); transition:background .15s; }
+    .video-lire::before { content:""; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
+    .video-cadre:hover .video-lire { background:var(--gdk); }
+    .video-cadre:focus-visible { outline:3px solid var(--green); outline-offset:4px; }
+    .video-note { max-width:960px; margin:12px auto 0; font-size:.78rem; color:var(--muted); text-align:center; }
+    .video-promo .video-titre { text-align:center; margin:0 auto 26px; font-size:clamp(1.5rem,4vw,2.4rem); }
+
     .proofs { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--border); }
     .proof { padding:2rem 2rem; border-right:1px solid var(--border); }
     .proof:last-child { border-right:none; }
@@ -294,6 +305,16 @@
       <img class="hero-desktop" src="../images/cohabitat/tableau.webp" alt="Tableau de bord CoHabitat" data-alt-en="CoHabitat dashboard" data-alt-es="Panel de CoHabitat" data-alt-zh="CoHabitat 仪表板" width="1600" height="1000" />
       <img class="hero-phone" src="../images/cohabitat/mobile.webp" alt="CoHabitat sur téléphone" data-alt-en="CoHabitat on a phone" data-alt-es="CoHabitat en el teléfono" data-alt-zh="手机上的 CoHabitat" width="780" height="1688" loading="lazy" />
     </div>
+  </section>
+
+  <!-- VIDÉO PROMO : lecteur YouTube chargé au clic seulement (rien n'est envoyé à YouTube avant) -->
+  <section class="video-promo" id="video">
+    <h2 class="sec-title video-titre"><span data-lang="fr">Moins posséder, mieux vivre.</span><span data-lang="en">Own less, live better.</span><span data-lang="es">Poseer menos, vivir mejor.</span><span data-lang="zh">少拥有，更好生活。</span></h2>
+    <a class="video-cadre" id="videoPromo" href="https://www.youtube.com/watch?v=CluOVl49psM" data-video="CluOVl49psM" data-track="video_play" data-track-place="hero" target="_blank" rel="noopener">
+      <img src="../images/cohabitat/video-promo.webp" width="1280" height="720" alt="" loading="lazy" />
+      <span class="video-lire"><span data-lang="fr">Voir la vidéo</span><span data-lang="en">Watch the video</span><span data-lang="es">Ver el video</span><span data-lang="zh">观看视频</span></span>
+    </a>
+    <p class="video-note"><span data-lang="fr">La lecture se fait par YouTube (Google).</span><span data-lang="en">Playback is provided by YouTube (Google).</span><span data-lang="es">La reproducción se realiza en YouTube (Google).</span><span data-lang="zh">视频通过 YouTube（Google）播放。</span></p>
   </section>
 
   <!-- PREUVES -->
@@ -702,6 +723,29 @@
           }).join('');
         })
         .catch(function (e) { console.warn('[forfaits]', e); });
+    })();
+  </script>
+  <script>
+    // Vidéo promo : au clic, l'affiche est remplacée par le lecteur YouTube.
+    // Sans JavaScript, le lien ouvre simplement la vidéo sur YouTube.
+    (function () {
+      const lien = document.getElementById('videoPromo');
+      if (!lien) return;
+      lien.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const cadre = document.createElement('div');
+        cadre.className = 'video-cadre';
+        const lecteur = document.createElement('iframe');
+        lecteur.src = 'https://www.youtube-nocookie.com/embed/' + lien.dataset.video + '?autoplay=1&rel=0';
+        lecteur.title = 'CoHabitat';
+        lecteur.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        lecteur.referrerPolicy = 'strict-origin-when-cross-origin';
+        lecteur.allowFullscreen = true;
+        cadre.appendChild(lecteur);
+        lien.replaceWith(cadre);
+        lecteur.focus();
+      });
     })();
   </script>
   <script defer src="/js/lead-form.js"></script>
