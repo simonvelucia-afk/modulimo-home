@@ -105,6 +105,16 @@
     .btn-ghost { display:inline-flex; align-items:center; background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.32); padding:12px 24px; border-radius:6px; font-size:.88rem; font-weight:600; cursor:pointer; transition:background .15s; }
     .btn-ghost:hover { background:rgba(255,255,255,.22); }
 
+    /* Vidéo promo : YouTube n'est chargé qu'au clic (aucun témoin avant). */
+    .video-promo { background:var(--bg); padding:56px 0; }
+    .video-cadre { position:relative; display:block; max-width:960px; margin:0 auto; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#121c17; box-shadow:0 10px 34px rgba(18,32,24,.18); }
+    .video-cadre img, .video-cadre iframe { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; }
+    .video-lire { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:12px; white-space:nowrap; background:var(--green); color:#fff; padding:15px 26px; border-radius:40px; font-size:.95rem; font-weight:600; box-shadow:0 4px 18px rgba(0,0,0,.35); transition:background .15s; }
+    .video-lire::before { content:""; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
+    .video-cadre:hover .video-lire { background:var(--green-lt); }
+    .video-cadre:focus-visible { outline:3px solid var(--green); outline-offset:4px; }
+    .video-note { max-width:960px; margin:12px auto 0; font-size:.78rem; color:var(--muted); text-align:center; }
+
     .stats-bar { background:var(--green-dk); }
     .stats-inner { max-width:var(--max); margin:0 auto; padding:0 24px; display:flex; }
     .stat { flex:1; padding:22px 24px; border-right:1px solid rgba(255,255,255,.12); }
@@ -305,6 +315,16 @@
     </div>
   </section>
 
+  <section class="video-promo" id="video">
+    <div class="wrap">
+      <a class="video-cadre" id="videoPromo" href="https://www.youtube.com/watch?v=LcsyG9ykxZk" data-video="LcsyG9ykxZk" target="_blank" rel="noopener">
+        <img src="/images/video-promo.webp" width="1280" height="720" alt="" />
+        <span class="video-lire"><span>Ver el video</span></span>
+      </a>
+      <p class="video-note"><span>Representación conceptual – sujeta a cambios. La reproducción se realiza a través de YouTube (Google).</span></p>
+    </div>
+  </section>
+
   <div class="stats-bar">
     <div class="stats-inner">
       <div class="stat"><div class="stat-val"><span>Proyecto #1</span></div><div class="stat-label"><span>Pointe Est en curso</span></div></div>
@@ -482,6 +502,29 @@
         reglTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     }
+  </script>
+  <script>
+    // Vidéo promo : au clic, l'affiche est remplacée par le lecteur YouTube.
+    // Sans JavaScript, le lien ouvre simplement la vidéo sur YouTube.
+    (function () {
+      const lien = document.getElementById('videoPromo');
+      if (!lien) return;
+      lien.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const cadre = document.createElement('div');
+        cadre.className = 'video-cadre';
+        const lecteur = document.createElement('iframe');
+        lecteur.src = 'https://www.youtube-nocookie.com/embed/' + lien.dataset.video + '?autoplay=1&rel=0';
+        lecteur.title = 'Modulimo — Pointe Est';
+        lecteur.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        lecteur.referrerPolicy = 'strict-origin-when-cross-origin';
+        lecteur.allowFullscreen = true;
+        cadre.appendChild(lecteur);
+        lien.replaceWith(cadre);
+        lecteur.focus();
+      });
+    })();
   </script>
   <script defer src="/js/lightbox.js"></script>
   <script defer src="/js/lead-form.js"></script>
